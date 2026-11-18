@@ -16,7 +16,9 @@ public class EidTest {
                 Arguments.of((Object) null),
                 Arguments.of(""),
                 Arguments.of("1980076"),
-                Arguments.of("1980076123")
+                Arguments.of("1980076123"),
+                Arguments.of("1980076a"),
+                Arguments.of("-4")
         );
     }
 
