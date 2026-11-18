@@ -30,4 +30,16 @@ public class eidTest {
         //Assert
         assertThat(result).isFalse();
     }
+
+    @Test
+    void empty_eid_is_invalid() {
+        //Arrange
+        String eid = "";
+
+        //Act
+        boolean result = Eid.isvalidEid(eid);
+
+        //Assert
+        assertThat(result).isFalse();
+    }
 }
