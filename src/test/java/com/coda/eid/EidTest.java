@@ -10,19 +10,21 @@ import org.junit.jupiter.params.provider.MethodSource;
 
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 
-public class eidTest {
+public class EidTest {
     public static Stream<Arguments> invalidEidNumbers() {
         return Stream.of(
                 Arguments.of((Object) null),
-                Arguments.of("")
+                Arguments.of(""),
+                Arguments.of("1980076"),
+                Arguments.of("1980076123")
         );
     }
 
     @ParameterizedTest
     @MethodSource("invalidEidNumbers")
-    void should_not_parse_invalid_numbers(String eid) {
+    void bad_eid_is_invalid(String eid) {
         //Act
-        boolean result = Eid.isvalidEid(eid);
+        boolean result = Eid.isValid(eid);
 
         //Assert
         assertThat(result).isFalse();
@@ -34,7 +36,7 @@ public class eidTest {
         String eid = "12345625";
 
         //Act
-        boolean result = Eid.isvalidEid(eid);
+        boolean result = Eid.isValid(eid);
 
         //Assert
         assertThat(result).isTrue();
