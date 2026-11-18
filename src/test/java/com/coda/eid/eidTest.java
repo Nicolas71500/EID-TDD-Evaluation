@@ -3,27 +3,24 @@ package com.coda.eid;
 
 import org.junit.jupiter.api.Test;
 
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
+
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 
 public class eidTest {
-    @Test
-    void eid_have_8_characters() {
-
-    //Arrange
-    String eid = "12345678";
-
-    //Act
-    boolean result = Eid.isvalidEid(eid);
-
-    //Assert
-    assertThat(result).isTrue();
+    public static Stream<Arguments> invalidEidNumbers() {
+        return Stream.of(
+                Arguments.of((Object) null),
+                Arguments.of("")
+        );
     }
 
-    @Test
-    void eid_null_is_invalid() {
-        //Arrange
-        String eid = null;
-
+    @ParameterizedTest
+    @MethodSource("invalidEidNumbers")
+    void should_not_parse_invalid_numbers(String eid) {
         //Act
         boolean result = Eid.isvalidEid(eid);
 
@@ -32,14 +29,14 @@ public class eidTest {
     }
 
     @Test
-    void empty_eid_is_invalid() {
+    void valid_eid_is_accepted() {
         //Arrange
-        String eid = "";
+        String eid = "12345625";
 
         //Act
         boolean result = Eid.isvalidEid(eid);
 
         //Assert
-        assertThat(result).isFalse();
+        assertThat(result).isTrue();
     }
 }
