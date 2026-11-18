@@ -63,4 +63,14 @@ public class EidTest {
         //Assert
         assertThat(result).isFalse();
     }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"19800768"})
+    void eid_with_wrong_control_key_is_invalid(String eid) {
+        //Act
+        boolean result = Eid.isValid(eid);
+
+        //Assert
+        assertThat(result).isFalse();
+    }
 }
