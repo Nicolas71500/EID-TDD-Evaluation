@@ -24,7 +24,7 @@ public class EidTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"09800760"})
+    @ValueSource(strings = {"09800760", "49800788"})
     void eid_with_unknown_sex_is_invalid(String eid) {
         //Act
         boolean result = Eid.isValid(eid);
