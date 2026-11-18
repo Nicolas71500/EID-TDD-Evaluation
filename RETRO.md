@@ -12,6 +12,7 @@
 - Nommer correctement les tests et les classes pour que ce soit compréhensible.
 - Réflexe du Red, Green, Blue pour avancer rapidement
 - Le Canon TDD 
+  - Grâce à Pitest, on a vu que nos tests vérifiaient bien toutes les règles.
 
 ## Comment être plus efficace la prochaine fois
 - Fixer les noms et les conventions en toute première étape pour éviter les conflits et ne pas y revenir au milieu de l'implémentation.
