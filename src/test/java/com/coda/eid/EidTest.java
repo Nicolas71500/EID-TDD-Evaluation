@@ -44,11 +44,9 @@ public class EidTest {
         assertThat(result).isFalse();
     }
 
-    @Test
-    void valid_eid_is_accepted() {
-        //Arrange
-        String eid = "12345625";
-
+    @ParameterizedTest
+    @ValueSource(strings = {"12345625", "20000113", "30099989"})
+    void valid_eid_is_accepted(String eid) {
         //Act
         boolean result = Eid.isValid(eid);
 
