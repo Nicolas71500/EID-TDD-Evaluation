@@ -53,4 +53,14 @@ public class EidTest {
         //Assert
         assertThat(result).isTrue();
     }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"19800074"})
+    void eid_with_serial_number_000_is_invalid(String eid) {
+        //Act
+        boolean result = Eid.isValid(eid);
+
+        //Assert
+        assertThat(result).isFalse();
+    }
 }
