@@ -7,6 +7,7 @@ import java.util.stream.Stream;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 
@@ -18,9 +19,20 @@ public class EidTest {
                 Arguments.of("1980076"),
                 Arguments.of("1980076123"),
                 Arguments.of("1980076a"),
-                Arguments.of("-4")
+                Arguments.of("-1980076")
         );
     }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"09800760"})
+    void eid_with_unknown_sex_is_invalid(String eid) {
+        //Act
+        boolean result = Eid.isValid(eid);
+
+        //Assert
+        assertThat(result).isFalse();
+    }
+
 
     @ParameterizedTest
     @MethodSource("invalidEidNumbers")
